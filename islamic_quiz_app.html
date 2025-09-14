@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Islamic Knowledge Quiz</title>
+	 <link rel="icon" type="man/png" href="D:\BeginnerProjects\Islamicquiz\Images\man.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-image:url('Images/Imgg.jpg');
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #2c5530, #4a7c59, #2c5530);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .logo {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            color: #2c5530;
+        }
+
+        h1, h2 {
+            color: #2c5530;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, input[type="password"]:focus {
+            outline: none;
+            border-color: #4a7c59;
+            box-shadow: 0 0 10px rgba(74, 124, 89, 0.3);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2c5530, #4a7c59);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .question h3 {
+            color: #2c5530;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            background: white;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #4a7c59;
+            background: #f0f8f0;
+        }
+
+        .option.selected {
+            background: #4a7c59;
+            color: white;
+            border-color: #2c5530;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #2c5530, #4a7c59);
+            transition: width 0.3s ease;
+        }
+
+        .reward-card {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .reward-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .score-display {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2c5530;
+            margin: 20px 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .badge-gold {
+            background: #ffd700;
+            color: #8b6914;
+        }
+
+        .badge-silver {
+            background: #c0c0c0;
+            color: #666;
+        }
+
+        .badge-bronze {
+            background: #cd7f32;
+            color: white;
+        }
+
+        .welcome-message {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            color: #2c5530;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+    </style>
+</head>
+<body>
+     
+    <div class="container">
+        <!-- Login Page -->
+        <div id="loginPage" class="page active">
+            <div class="logo">🕌</div>
+            <h1>Islamic Knowledge Quiz</h1>
+            <p style="margin-bottom: 30px; color: #666;">Test your knowledge of Islamic history, practices, and teachings</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Name:</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                
+                <button type="submit" class="btn">Start Quiz</button>
+            </form>
+        </div>
+
+        <!-- Quiz Page -->
+        <div id="quizPage" class="page">
+            <div class="welcome-message" id="welcomeMessage"></div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progressBar"></div>
+            </div>
+            
+            <div id="questionContainer"></div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="questionCounter"></span>
+                <div>
+                    <button id="prevBtn" class="btn" style="display: none;">Previous</button>
+                    <button id="nextBtn" class="btn">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div id="resultsPage" class="page">
+            <div class="reward-card fade-in">
+                <div class="reward-icon" id="rewardIcon">🏆</div>
+                <h2>Quiz Completed!</h2>
+                <div class="score-display" id="finalScore"></div>
+                <div id="rewardMessage"></div>
+                <div id="badges"></div>
+            </div>
+            
+            <div id="detailedResults"></div>
+            
+            <button id="restartBtn" class="btn">Take Quiz Again</button>
+        </div>
+    </div>
+
+    <script>
+        // Quiz data
+        const questions = [
+            {
+                question: "What is the first pillar of Islam?",
+                options: ["Salah (Prayer)", "Shahada (Faith)", "Zakat (Charity)", "Hajj (Pilgrimage)"],
+                correct: 1
+            },
+            {
+                question: "In which city was Prophet Muhammad (PBUH) born?",
+                options: ["Medina", "Mecca", "Jerusalem", "Damascus"],
+                correct: 1
+            },
+            {
+                question: "What is the holy book of Islam called?",
+                options: ["Torah", "Bible", "Quran", "Hadith"],
+                correct: 2
+            },
+            {
+                question: "How many times a day do Muslims pray?",
+                options: ["3 times", "4 times", "5 times", "6 times"],
+                correct: 2
+            },
+            {
+                question: "What is the ninth month of the Islamic calendar called?",
+                options: ["Ramadan", "Shawwal", "Muharram", "Safar"],
+                correct: 0
+            },
+            {
+                question: "Which direction do Muslims face when praying?",
+                options: ["North", "East", "Towards the Kaaba in Mecca", "West"],
+                correct: 2
+            },
+            {
+                question: "What does 'Islam' mean in Arabic?",
+                options: ["Peace", "Submission to Allah", "Both Peace and Submission", "Faith"],
+                correct: 2
+            },
+            {
+                question: "Which angel brought revelations to Prophet Muhammad (PBUH)?",
+                options: ["Mikael", "Israfil", "Jibreel (Gabriel)", "Izrael"],
+                correct: 2
+            },
+            {
+                question: "What is the Arabic term for charity, one of the five pillars?",
+                options: ["Sadaqah", "Zakat", "Khums", "Fitrah"],
+                correct: 1
+            },
+            {
+                question: "In which year did the Hijra (migration to Medina) take place?",
+                options: ["610 CE", "622 CE", "630 CE", "632 CE"],
+                correct: 1
+            }
+        ];
+
+        // Global variables
+        let currentUser = {};
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let score = 0;
+
+        // DOM elements
+        const loginPage = document.getElementById('loginPage');
+        const quizPage = document.getElementById('quizPage');
+        const resultsPage = document.getElementById('resultsPage');
+        const loginForm = document.getElementById('loginForm');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+        const questionContainer = document.getElementById('questionContainer');
+        const progressBar = document.getElementById('progressBar');
+        const questionCounter = document.getElementById('questionCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const finalScore = document.getElementById('finalScore');
+        const rewardMessage = document.getElementById('rewardMessage');
+        const badges = document.getElementById('badges');
+        const restartBtn = document.getElementById('restartBtn');
+
+        // Event listeners
+        loginForm.addEventListener('submit', handleLogin);
+        prevBtn.addEventListener('click', previousQuestion);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', restartQuiz);
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            
+            if (username && email) {
+                currentUser = { username, email };
+                startQuiz();
+            }
+        }
+
+        function startQuiz() {
+            loginPage.classList.remove('active');
+            quizPage.classList.add('active');
+            
+            welcomeMessage.innerHTML = `
+                <h3>Welcome, ${currentUser.username}! 🌟</h3>
+                <p>Answer all questions to test your Islamic knowledge. Good luck!</p>
+            `;
+            
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+            
+            displayQuestion();
+            updateProgress();
+        }
+
+        function displayQuestion() {
+            const question = questions[currentQuestion];
+            
+            questionContainer.innerHTML = `
+                <div class="question fade-in">
+                    <h3>Question ${currentQuestion + 1}</h3>
+                    <p>${question.question}</p>
+                    <div class="options">
+                        ${question.options.map((option, index) => `
+                            <div class="option" data-index="${index}" onclick="selectAnswer(${index})">
+                                ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Restore previous answer if exists
+            if (userAnswers[currentQuestion] !== undefined) {
+                const selectedOption = questionContainer.querySelector(`[data-index="${userAnswers[currentQuestion]}"]`);
+                if (selectedOption) {
+                    selectedOption.classList.add('selected');
+                }
+            }
+            
+            updateNavigation();
+            updateProgress();
+        }
+
+        function selectAnswer(answerIndex) {
+            // Remove previous selection
+            const options = questionContainer.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            
+            // Add selection to clicked option
+            const selectedOption = questionContainer.querySelector(`[data-index="${answerIndex}"]`);
+            selectedOption.classList.add('selected');
+            
+            // Store answer
+            userAnswers[currentQuestion] = answerIndex;
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === undefined) {
+                alert('Please select an answer before proceeding.');
+                return;
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                displayQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                displayQuestion();
+            }
+        }
+
+        function updateNavigation() {
+            questionCounter.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            
+            if (currentQuestion === 0) {
+                prevBtn.style.display = 'none';
+            } else {
+                prevBtn.style.display = 'inline-block';
+            }
+            
+            if (currentQuestion === questions.length - 1) {
+                nextBtn.textContent = 'Finish Quiz';
+            } else {
+                nextBtn.textContent = 'Next';
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function finishQuiz() {
+            // Calculate score
+            score = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === questions[index].correct) {
+                    score++;
+                }
+            });
+            
+            displayResults();
+        }
+
+        function displayResults() {
+            quizPage.classList.remove('active');
+            resultsPage.classList.add('active');
+            
+            const percentage = Math.round((score / questions.length) * 100);
+            finalScore.textContent = `${score}/${questions.length} (${percentage}%)`;
+            
+            // Determine reward based on score
+            let rewardIcon = '🏆';
+            let rewardText = '';
+            let badgeHTML = '';
+            
+            if (percentage >= 90) {
+                rewardIcon = '🥇';
+                rewardText = 'Outstanding! You have excellent knowledge of Islam!';
+                badgeHTML = '<span class="badge badge-gold">Islamic Scholar</span><span class="badge badge-gold">Perfect Score</span>';
+            } else if (percentage >= 70) {
+                rewardIcon = '🥈';
+                rewardText = 'Well done! You have good knowledge of Islam!';
+                badgeHTML = '<span class="badge badge-silver">Islamic Student</span><span class="badge badge-silver">Good Knowledge</span>';
+            } else if (percentage >= 50) {
+                rewardIcon = '🥉';
+                rewardText = 'Good effort! Keep learning about Islam!';
+                badgeHTML = '<span class="badge badge-bronze">Learning Path</span>';
+            } else {
+                rewardIcon = '📚';
+                rewardText = 'Keep studying! There\'s always more to learn about Islam!';
+                badgeHTML = '<span class="badge badge-bronze">Beginning Journey</span>';
+            }
+            
+            document.getElementById('rewardIcon').textContent = rewardIcon;
+            rewardMessage.innerHTML = `
+                <h3>Congratulations, ${currentUser.username}!</h3>
+                <p>${rewardText}</p>
+            `;
+            badges.innerHTML = badgeHTML;
+            
+            // Show detailed results
+            displayDetailedResults();
+        }
+
+        function displayDetailedResults() {
+            let detailedHTML = '<h3 style="color: #2c5530; margin-top: 30px;">Detailed Results:</h3>';
+            
+            questions.forEach((question, index) => {
+                const userAnswer = userAnswers[index];
+                const isCorrect = userAnswer === question.correct;
+                const statusIcon = isCorrect ? '✅' : '❌';
+                const statusColor = isCorrect ? '#4a7c59' : '#d32f2f';
+                
+                detailedHTML += `
+                    <div style="background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 8px; text-align: left;">
+                        <p><strong>Q${index + 1}: ${question.question}</strong></p>
+                        <p style="color: ${statusColor};">${statusIcon} Your answer: ${question.options[userAnswer] || 'Not answered'}</p>
+                        ${!isCorrect ? `<p style="color: #4a7c59;">✅ Correct answer: ${question.options[question.correct]}</p>` : ''}
+                    </div>
+                `;
+            });
+            
+            document.getElementById('detailedResults').innerHTML = detailedHTML;
+        }
+
+        function restartQuiz() {
+            resultsPage.classList.remove('active');
+            loginPage.classList.add('active');
+            
+            // Reset form
+            document.getElementById('username').value = '';
+            document.getElementById('email').value = '';
+            
+            // Reset quiz state
+            currentUser = {};
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+        }
+    </script>
+</body>
+</html>
